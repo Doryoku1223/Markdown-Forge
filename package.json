@@ -62,8 +62,13 @@
     "files": [
       "dist/**/*",
       "dist-electron/**/*",
-      "!**/*.map",
-      "!**/node_modules/**/*"
+      "!**/*.map"
+    ],
+    "extraResources": [
+      {
+        "from": "build/icon.ico",
+        "to": "icon.ico"
+      }
     ],
     "win": {
       "target": [
@@ -86,7 +91,11 @@
       "perMachine": true,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
+      "createStartMenuShortcut": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "shortcutName": "Markdown Forge"
     }
   }
 }

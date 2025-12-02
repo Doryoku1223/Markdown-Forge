@@ -167,7 +167,7 @@ function createMenu(): void {
                 type: 'info',
                 title: '关于',
                 message: 'Markdown Forge',
-                detail: '版本 1.0.0\n\n一个支持 Mermaid 和 PlantUML 的 Markdown 编辑器。',
+                detail: '版本 1.1.0\n\n一个支持 Mermaid 和 PlantUML 的 Markdown 编辑器。',
               });
             }
           },
@@ -184,12 +184,18 @@ function createMenu(): void {
  * 创建主窗口
  */
 function createWindow(): void {
+  // 获取图标路径
+  const iconPath = isDev 
+    ? path.join(__dirname, '../build/icon.ico')
+    : path.join(process.resourcesPath, 'icon.ico');
+
   mainWindow = new BrowserWindow({
     width: 1200,
     height: 800,
     minWidth: 800,
     minHeight: 600,
     title: 'Markdown Forge',
+    icon: iconPath,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       nodeIntegration: false,

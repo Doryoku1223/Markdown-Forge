@@ -605,11 +605,11 @@ body {
 }
 
 /* ==========================================
-   大纲面板 (TOC)
+   大纲面板 (TOC) - 树形折叠结构
    ========================================== */
 .outline-panel {
-  width: 240px;
-  min-width: 180px;
+  width: 260px;
+  min-width: 200px;
   max-width: 400px;
   background-color: var(--bg-secondary);
   border-right: 1px solid var(--border-color);
@@ -635,6 +635,31 @@ body {
   color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.5px;
+}
+
+.outline-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.outline-action-btn {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius);
+  background-color: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+
+.outline-action-btn:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
 }
 
 .outline-close {
@@ -669,16 +694,39 @@ body {
   font-style: italic;
 }
 
+.outline-empty p {
+  margin-top: 4px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* 树形结构 */
+.outline-tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.outline-tree-node {
+  list-style: none;
+}
+
+.outline-tree-children {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 .outline-item {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
+  gap: 4px;
+  padding: 5px 12px;
   cursor: pointer;
   font-size: 13px;
   color: var(--text-primary);
   transition: background-color 0.1s ease;
-  border-left: 3px solid transparent;
+  user-select: none;
 }
 
 .outline-item:hover {
@@ -687,30 +735,71 @@ body {
 
 .outline-item.active {
   background-color: var(--bg-tertiary);
-  border-left-color: var(--accent-color);
-  font-weight: 500;
+  color: var(--accent-color);
 }
 
-.outline-item.level-1 { padding-left: 12px; font-weight: 600; }
-.outline-item.level-2 { padding-left: 24px; }
-.outline-item.level-3 { padding-left: 36px; font-size: 12px; }
-.outline-item.level-4 { padding-left: 48px; font-size: 12px; color: var(--text-secondary); }
-.outline-item.level-5 { padding-left: 60px; font-size: 12px; color: var(--text-secondary); }
-.outline-item.level-6 { padding-left: 72px; font-size: 12px; color: var(--text-secondary); }
+/* 折叠/展开箭头 */
+.outline-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  transition: transform 0.15s ease;
+  cursor: pointer;
+  border-radius: 2px;
+}
 
-.heading-icon {
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--accent-color);
-  width: 20px;
-  text-align: center;
+.outline-toggle:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.outline-toggle.expanded {
+  transform: rotate(90deg);
+}
+
+.outline-toggle-placeholder {
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
 }
 
-.heading-text {
+/* 标题文本 */
+.outline-item-text {
+  flex: 1;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  line-height: 1.4;
+}
+
+/* 不同级别的样式 - 包含缩进和视觉层级 */
+.outline-level-1 { 
+  font-weight: 600; 
+  font-size: 13px;
+}
+.outline-level-2 { 
+  font-weight: 500; 
+  font-size: 13px;
+}
+.outline-level-3 { 
+  font-weight: 500;
+  font-size: 12px; 
+}
+.outline-level-4 { 
+  font-size: 12px; 
+  color: var(--text-secondary); 
+}
+.outline-level-5 { 
+  font-size: 12px; 
+  color: var(--text-secondary); 
+}
+.outline-level-6 { 
+  font-size: 11px; 
+  color: var(--text-secondary); 
 }
 
 /* ==========================================
