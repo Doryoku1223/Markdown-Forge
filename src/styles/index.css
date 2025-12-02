@@ -232,6 +232,22 @@ body {
   overflow: auto;
 }
 
+/* 拖动时的预览覆盖层 - 防止重渲染卡顿 */
+.preview-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: transparent;
+  z-index: 10;
+  cursor: col-resize;
+}
+
+.preview-container {
+  position: relative;
+}
+
 /* ==========================================
    设置对话框
    ========================================== */

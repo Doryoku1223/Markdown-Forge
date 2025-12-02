@@ -612,25 +612,45 @@ const App: React.FC = () => {
   }, [showToast]);
 
   /**
-   * 处理分隔条拖拽
+   * 处理分隔条拖拽 - 使用 RAF 优化性能
    */
   const handleDividerMouseDown = useCallback((e: React.MouseEvent) => {
     e.preventDefault();
     setIsDragging(true);
+    // 拖动时添加一个覆盖层，防止 iframe/编辑器捕获鼠标事件
+    document.body.style.userSelect = 'none';
   }, []);
 
   useEffect(() => {
     if (!isDragging) return;
 
+    let rafId: number | null = null;
+    let pendingWidth: number | null = null;
+
     const handleMouseMove = (e: MouseEvent) => {
       if (!containerRef.current) return;
+      
       const rect = containerRef.current.getBoundingClientRect();
-      const newWidth = ((e.clientX - rect.left) / rect.width) * 100;
-      setLeftWidth(Math.min(80, Math.max(20, newWidth)));
+      pendingWidth = ((e.clientX - rect.left) / rect.width) * 100;
+      pendingWidth = Math.min(80, Math.max(20, pendingWidth));
+      
+      // 使用 RAF 批量更新，避免频繁重渲染
+      if (rafId === null) {
+        rafId = requestAnimationFrame(() => {
+          if (pendingWidth !== null) {
+            setLeftWidth(pendingWidth);
+          }
+          rafId = null;
+        });
+      }
     };
 
     const handleMouseUp = () => {
       setIsDragging(false);
+      document.body.style.userSelect = '';
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
     };
 
     document.addEventListener('mousemove', handleMouseMove);
@@ -639,6 +659,9 @@ const App: React.FC = () => {
     return () => {
       document.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseup', handleMouseUp);
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
     };
   }, [isDragging]);
 
@@ -688,7 +711,16 @@ const App: React.FC = () => {
         />
         
         {/* 预览区域 */}
-        <div className="preview-container" style={{ flex: 1, minWidth: 0 }}>
+        <div 
+          className="preview-container" 
+          style={{ 
+            flex: 1, 
+            minWidth: 0,
+            pointerEvents: isDragging ? 'none' : 'auto'
+          }}
+        >
+          {/* 拖动时显示覆盖层，防止重渲染 */}
+          {isDragging && <div className="preview-overlay" />}
           <PreviewPane
             ref={previewRef}
             content={text}
