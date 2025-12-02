@@ -33,12 +33,28 @@ function parseOutline(content: string): OutlineItem[] {
   const outline: OutlineItem[] = [];
   const totalLines = lines.length;
   
+  let inCodeBlock = false;
+  
   lines.forEach((line, index) => {
-    // 匹配标题行 (# ~ ####)
-    const match = line.match(/^(#{1,4})\s+(.+)$/);
+    // 检测代码块边界
+    if (line.trim().startsWith('```')) {
+      inCodeBlock = !inCodeBlock;
+      return;
+    }
+    
+    // 跳过代码块内的内容
+    if (inCodeBlock) return;
+    
+    // 匹配标题行 (# ~ ######)，支持有无空格的情况
+    // 例如: "# 标题" 或 "#标题" 或 "## 3.1 系统用例分析"
+    const match = line.match(/^(#{1,6})\s*(.+)$/);
     if (match) {
       const level = match[1].length;
       const text = match[2].trim();
+      
+      // 跳过空标题
+      if (!text) return;
+      
       // 移除 Markdown 格式符号
       const cleanText = text
         .replace(/\*\*(.+?)\*\*/g, '$1') // 粗体

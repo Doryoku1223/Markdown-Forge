@@ -1,4 +1,4 @@
-import React, { useRef, useImperativeHandle, forwardRef, useMemo } from 'react';
+import React, { useRef, useImperativeHandle, forwardRef, useMemo, useState, useEffect } from 'react';
 import MarkdownRenderer from '../markdown/MarkdownRenderer';
 import type { PreviewFontFamily } from '../types';
 
@@ -9,6 +9,9 @@ const previewFontFamilyMap: Record<PreviewFontFamily, string> = {
   'inter': "Inter, 'Segoe UI', sans-serif",
   'source-serif': "'Source Serif Pro', Georgia, serif",
 };
+
+// 防抖延迟（毫秒）
+const DEBOUNCE_DELAY = 150;
 
 interface PreviewPaneProps {
   /** Markdown 内容 */
@@ -33,7 +36,7 @@ export interface PreviewPaneRef {
 
 /**
  * 预览面板组件
- * 实时渲染 Markdown 内容
+ * 实时渲染 Markdown 内容（带防抖优化）
  */
 const PreviewPane = forwardRef<PreviewPaneRef, PreviewPaneProps>(({
   content,
@@ -42,6 +45,17 @@ const PreviewPane = forwardRef<PreviewPaneRef, PreviewPaneProps>(({
   fontFamily = 'system-ui',
 }, ref) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  
+  // 防抖处理：延迟渲染内容以提高大文件性能
+  const [debouncedContent, setDebouncedContent] = useState(content);
+  
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedContent(content);
+    }, DEBOUNCE_DELAY);
+    
+    return () => clearTimeout(timer);
+  }, [content]);
 
   // 暴露滚动控制方法给父组件
   useImperativeHandle(ref, () => ({
@@ -72,7 +86,7 @@ const PreviewPane = forwardRef<PreviewPaneRef, PreviewPaneProps>(({
     <div className="preview-pane">
       <div className="preview-content" ref={containerRef} style={fontStyle}>
         <MarkdownRenderer
-          content={content}
+          content={debouncedContent}
           theme={theme}
           plantUmlServer={plantUmlServer}
         />

@@ -12,6 +12,8 @@ export default defineConfig({
     react(),
     monacoPlugin({
       languageWorkers: ['editorWorkerService'],
+      // 只包含需要的语言，减少打包体积
+      customWorkers: [],
     }),
   ],
   base: './',
@@ -23,6 +25,17 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     emptyOutDir: true,
+    chunkSizeWarningLimit: 2000,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'monaco-editor': ['monaco-editor'],
+          'mermaid': ['mermaid'],
+          'react-vendor': ['react', 'react-dom'],
+          'markdown': ['react-markdown', 'remark-gfm', 'react-syntax-highlighter'],
+        },
+      },
+    },
   },
   server: {
     port: 5173,

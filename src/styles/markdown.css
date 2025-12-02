@@ -366,3 +366,51 @@
   word-break: break-all;
   border: none;
 }
+
+/* ==========================================
+   图表右键菜单
+   ========================================== */
+.diagram-context-menu {
+  position: fixed;
+  z-index: 10000;
+  min-width: 160px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 4px 0;
+  animation: menu-fade-in 0.1s ease;
+}
+
+@keyframes menu-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.diagram-context-menu button {
+  display: block;
+  width: 100%;
+  padding: 8px 16px;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+
+.diagram-context-menu button:hover {
+  background-color: var(--bg-tertiary);
+}
+
+.diagram-context-menu button:active {
+  background-color: var(--border-color);
+}
